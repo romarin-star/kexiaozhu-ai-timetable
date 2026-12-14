@@ -1,0 +1,15 @@
+{
+  "current_week": 10,
+  "semester_start": "2026-09-07",
+  "remind_minutes": 15,
+  "persona": "温柔学姐",
+  "enable_sound": true,
+  "show_weekend": false,
+  "simulate_time_enabled": true,
+  "simulate_weekday": 1,
+  "simulate_clock": "07:45",
+  "api_provider": "本地智能引擎（免Key演示）",
+  "api_base_url": "https://api.deepseek.com/v1",
+  "api_model": "deepseek-chat",
+  "api_key": ""
+}

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#FAF9F5" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="课小助" />
+  <link rel="manifest" href="/static/manifest.json" />
+  <title>课小助</title>
+  <script>
+    (function () {
+      if (window.AndroidBridge || location.protocol === "file:" || /[?&]mobile=1/.test(location.search)) {
+        document.documentElement.classList.add("is-android-app");
+      }
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="stage">
+    <div class="phone-shell" id="phoneShell">
+      <!-- 顶部轻提示 -->
+      <div class="toast-banner" id="toastBanner" aria-live="polite">
+        <div class="toast-icon" id="toastIcon"></div>
+        <div class="toast-body">
+          <div class="toast-title" id="toastTitle"></div>
+          <div class="toast-msg" id="toastMsg"></div>
+        </div>
+      </div>
+
+      <!-- 仅桌面预览显示 -->
+      <div class="status-bar">
+        <span class="status-time" id="statusTime">--:--</span>
+        <div class="status-right">
+          <span>5G</span>
+          <svg width="20" height="11" viewBox="0 0 22 12" fill="none" aria-hidden="true">
+            <rect x="0.75" y="1" width="18" height="10" rx="2.6" stroke="currentColor" stroke-width="1.3"/>
+            <rect x="2.6" y="2.8" width="13.5" height="6.4" rx="1.2" fill="currentColor"/>
+            <path d="M20.2 4.2V7.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- 主内容区 -->
+      <main class="screen-scroll" id="screenScroll">
+        <section class="tab-view active" id="view-today"></section>
+        <section class="tab-view" id="view-week"></section>
+        <section class="tab-view" id="view-ai"></section>
+        <section class="tab-view" id="view-settings"></section>
+      </main>
+
+      <!-- 底部固定导航栏 -->
+      <nav class="bottom-nav" aria-label="主导航">
+        <button class="nav-item active" data-tab="today" type="button">
+          <span class="nav-icon">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2"/><path d="M12 20v2"/>
+              <path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/>
+              <path d="M2 12h2"/><path d="M20 12h2"/>
+              <path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
+            </svg>
+          </span>
+          <span class="nav-label">今日</span>
+        </button>
+
+        <button class="nav-item" data-tab="week" type="button">
+          <span class="nav-icon">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="18" rx="3"/>
+              <path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/>
+              <path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/>
+              <path d="M8 18h.01"/><path d="M12 18h.01"/>
+            </svg>
+          </span>
+          <span class="nav-label">课表</span>
+        </button>
+
+        <button class="nav-item" data-tab="ai" type="button">
+          <span class="nav-icon">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3v18"/>
+              <path d="M3 12h18"/>
+              <path d="m5.6 5.6 12.8 12.8"/>
+              <path d="m18.4 5.6-12.8 12.8"/>
+            </svg>
+          </span>
+          <span class="nav-label">助手</span>
+        </button>
+
+        <button class="nav-item" data-tab="settings" type="button">
+          <span class="nav-icon">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/>
+              <line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/>
+              <line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/>
+              <line x1="2" y1="14" x2="6" y2="14"/><line x1="10" y1="8" x2="14" y2="8"/>
+              <line x1="18" y1="16" x2="22" y2="16"/>
+            </svg>
+          </span>
+          <span class="nav-label">设置</span>
+        </button>
+      </nav>
+
+      <!-- 底部抽屉 -->
+      <div class="sheet-backdrop" id="sheetBackdrop"></div>
+      <div class="bottom-sheet" id="bottomSheet" role="dialog" aria-modal="true">
+        <div class="sheet-handle"></div>
+        <div class="sheet-header">
+          <h3 class="sheet-title" id="sheetTitle">课程详情</h3>
+          <button class="icon-btn" id="sheetCloseBtn" type="button" aria-label="关闭">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+              <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+            </svg>
+          </button>
+        </div>
+        <div class="sheet-body" id="sheetBody"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/engine.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>
